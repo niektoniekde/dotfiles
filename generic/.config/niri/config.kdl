@@ -311,7 +311,7 @@ screenshot-path "~/Pictures/Screenshots/scrshot__%Y%m%d_%H%M%S.png"
 
 gestures {
     hot-corners {
-        off
+        top-left
     }
 }
 
