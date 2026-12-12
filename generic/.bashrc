@@ -8,7 +8,7 @@ alias tcpdump='tcpdump -nnn'
 alias proxyenv-unset="unset {http,https,no}_proxy; unset {HTTP,HTTPS,NO}_PROXY;"
 
 # don't do this as root
-if [[ 0 -ne $(id -u) ]]; then
+if [[ 0 -ne ${EUID} ]]; then
 
   # set sudo alias to source our bashrc and preserve user's VARS that matter
   if [[ -f ~/.bashrc ]]; then
@@ -72,12 +72,11 @@ if [[ ! -z ${SSH_TTY} && -z ${TMUX} ]]; then
 fi
 
 # fix missing locales if apply
+if [[ -z $LANG ]]; then              export LANG=en_US.UTF-8; fi
 if [[ -z $LC_CTYPE ]]; then          export LC_CTYPE=en_US.UTF-8; fi
-if [[ -z $LC_ALL ]]; then            export LC_ALL=en_US.UTF-8; fi
-if [[ -z $LC_LANG ]]; then           export LC_LANG=en_US.UTF-8; fi
 if [[ -z $LC_NUMERIC ]]; then        export LC_NUMERIC=sk_SK.UTF-8; fi
 if [[ -z $LC_MEASUREMENT ]]; then    export LC_MEASUREMENT=sk_SK.UTF-8; fi
-if [[ -z $LC_TIME ]]; then           export LC_TIME=sk_SK.UTF-8; fi
+if [[ -z $LC_TIME ]]; then           export LC_TIME=en_GB.UTF-8; fi
 
 # export EDITOR variable
 if [[ -x /usr/bin/nvim ]]; then
@@ -171,7 +170,7 @@ if [[ ${PS1_STYLE} == "multiline" ]]; then
   PS1="${PS1}${e_style['fg_magenta']}─"
   PS1="${PS1}${e_style['fg_magenta']}${HOST_PS1_FG} \H "
   PS1="${PS1}${e_style['fg_magenta']}["
-  PS1="${PS1}${e_style['fg_blue']} \[\w\] "
+  PS1="${PS1}${e_style['fg_blue']} \w "
   PS1="${PS1}${e_style['fg_magenta']}]"
   PS1="${PS1}${e_style['reset_al']}\n "
   PS1="${PS1}${e_style['fg_magenta']}└─"
