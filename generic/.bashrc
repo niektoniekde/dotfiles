@@ -30,7 +30,7 @@ if [[ 0 -ne ${EUID} ]]; then
 fi
 
 # set create tmux alias for root with $TMUXCONF as config file
-if [[ $(id -u) -eq 0 ]] && [[ -n ${SUDO_USER} ]]; then
+if [[ 0 -eq ${EUID} ]] && [[ -n ${SUDO_USER} ]]; then
   if [[ -n ${TMUXCONF} ]] && [[ -f ${TMUXCONF} ]]; then
     alias tmux="tmux -f ${TMUXCONF}"
   fi
