@@ -72,10 +72,13 @@ if [[ ! -z ${SSH_TTY} && -z ${TMUX} ]]; then
 fi
 
 # fix missing locales if apply
-if [[ -z $LANG ]]; then              export LANG=en_US.UTF-8; fi
-if [[ -z $LC_CTYPE ]]; then          export LC_CTYPE=en_US.UTF-8; fi
+unset LC_ALL
+if [[ -z $LANG ]]; then              export LANG=en_GB.UTF-8; fi
+if [[ -z $LC_CTYPE ]]; then          export LC_CTYPE=en_GB.UTF-8; fi
+if [[ -z $LC_COLLATE ]]; then        export LC_COLLATE=sk_SK.UTF-8; fi
 if [[ -z $LC_NUMERIC ]]; then        export LC_NUMERIC=sk_SK.UTF-8; fi
 if [[ -z $LC_MEASUREMENT ]]; then    export LC_MEASUREMENT=sk_SK.UTF-8; fi
+if [[ -z $LC_MONETARY ]]; then       export LC_MONETARY=sk_SK.UTF-8; fi
 if [[ -z $LC_TIME ]]; then           export LC_TIME=en_GB.UTF-8; fi
 
 # export EDITOR variable
@@ -172,7 +175,7 @@ if [[ ${PS1_STYLE} == "multiline" ]]; then
   PS1="${PS1}${e_style['fg_magenta']}["
   PS1="${PS1}${e_style['fg_blue']} \w "
   PS1="${PS1}${e_style['fg_magenta']}]"
-  PS1="${PS1}${e_style['reset_al']}\n "
+  PS1="${PS1}${e_style['reset_all']}\n "
   PS1="${PS1}${e_style['fg_magenta']}└─"
   PS1="${PS1}${UID_PS1_FG} \u"
   PS1="${PS1}${UID_PS1_FG} \\$"
