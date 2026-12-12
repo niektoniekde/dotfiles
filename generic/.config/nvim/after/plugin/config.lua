@@ -1,3 +1,4 @@
+-- ~/.config/nvim/after/plugin/config.lua
 if package.loaded['neo-tree'] then
   vim.api.nvim_set_keymap('n', '<leader>E', ':Neotree position=float source=last reveal_force_cwd=true<CR>', { noremap = true})
   vim.api.nvim_set_keymap('n', '<leader>F', ':Neotree position=float source=filesystem reveal_force_cwd=true<CR>', { noremap = true})
