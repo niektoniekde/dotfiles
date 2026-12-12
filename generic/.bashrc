@@ -8,7 +8,7 @@ alias tcpdump='tcpdump -nnn'
 alias proxyenv-unset="unset {http,https,no}_proxy; unset {HTTP,HTTPS,NO}_PROXY;"
 
 # don't do this as root
-if [[ $EUID -ne 0 ]]; then
+if [[ 0 -ne ${EUID} ]]; then
 
   # set sudo alias to source our bashrc and preserve user's VARS that matter
   if [[ -f ~/.bashrc ]]; then
